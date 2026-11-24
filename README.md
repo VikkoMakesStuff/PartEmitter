@@ -2,7 +2,7 @@
   
 # PartEmitter
 
-### A simple 3D alternative to particle emitters, centered on performance.
+### A simple 3D alternative to particle emitters, centered on performance. ✨
 
 </div>
 
