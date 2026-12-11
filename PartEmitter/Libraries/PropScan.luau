@@ -1,9 +1,9 @@
 --[[
-A simple 3D alternative to particle emitters, centered on performance.
+A library that offers better control over ReflectionService.
 
 Author: Copyright (c) 2026 VikkoMakesStuff, Vikko151
 License: MIT License
-Github: https://github.com/VikkoMakesStuff/PartEmitter
+Github: https://github.com/VikkoMakesStuff/PropScan
 ]]
 
 local PropScan = {}
