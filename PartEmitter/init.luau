@@ -190,8 +190,10 @@ function PartEmitter.once(Amount, Position, Properties, Modifiers)
 				FinalProperties = Properties
 			end
 			
-			for Name, Value in Modifiers do
-				FinalProperties[Name] = Value
+			if Modifiers then
+				for Name, Value in Modifiers do
+					FinalProperties[Name] = Value
+				end
 			end
 		elseif type(Properties) == "function" then
 			if RunService:IsServer() then
@@ -341,7 +343,7 @@ local SpecialPropertyBehaviours = {
 					}
 				end
 
-			elseif Value[1] and not Value[1].Time then
+			elseif Value[1] and Value[1].Time then
 				for Index, Keypoint in Value do
 					local Time, Value, Envelope = unpack(Keypoint)
 
@@ -378,6 +380,42 @@ local SpecialPropertyBehaviours = {
 		else
 			return Value
 		end
+	end,
+	Transparency = function(self, Value)
+	--	print(RunService:IsClient(), type(Value) == "table")
+		
+		if RunService:IsClient() and type(Value) == "table" then
+			local Keypoints = {}
+			
+			local From, To, Easing = unpack(Value)
+
+			local EasingStyle, EasingDirection
+
+			if Easing then
+				local EasingData = Easing:split(".")
+
+				EasingStyle = EasingData[1] and Enum.EasingStyle:FromName( EasingData[1] )
+				EasingDirection = EasingData[2] and Enum.EasingDirection:FromName( EasingData[2] )
+
+				assert(EasingStyle and EasingDirection, "[PARTEMITTER]: The given easing settings are incorrect. Make sure to submit your easing style like this: Sine.Out")
+
+				for i = 1, 10 do
+					local Time = (i - 1) / 9
+
+					local Value = math.lerp(From, To, TweenService:GetValue(Time, EasingStyle, EasingDirection) )
+
+					table.insert( Keypoints, NumberSequenceKeypoint.new(Time, Value) )
+				end
+			else
+				Keypoints[1] = NumberSequenceKeypoint(0, From)
+
+				Keypoints[2] = NumberSequenceKeypoint(1, To)
+			end
+			
+			return NumberSequence.new(Keypoints)
+		end
+		
+		return Value
 	end,
 	RotSpeed = function(self, Value)
 		if typeof(Value) == "CFrame" then
@@ -444,6 +482,14 @@ function PartEmitterClass:SetProperty(Name, Value)
 	
 	if type(Value) == "table" and Value.None then
 		Value = nil
+	elseif type(Value) == "number" 
+		and ( typeof(ClassData[Name]) == "NumberSequence" or typeof(ClassData[Name]) == "NumberRange" ) then
+		
+		if typeof(ClassData[Name]) == "NumberSequence" then
+			Value = NumberSequence.new(Value)
+		else
+			Value = NumberRange.new(Value)
+		end
 	end
 
 	self.Properties[Name] = Value
@@ -453,6 +499,7 @@ function PartEmitterClass:SetProperty(Name, Value)
 	if not self.Replicate then
 		
 		self.Replicate = task.defer(function()
+			
 			PartEmitter.HandleEmitterEvent:Fire(self.Identifier, self.ScheduledForReplication)
 			
 			self.ScheduledForReplication = {}

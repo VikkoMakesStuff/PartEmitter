@@ -184,6 +184,10 @@ local CFrameFunctions = {
 	Random = function(self, Data, Value, Time)
 		return CFrame.lookAlong( vector.zero, CurrentRandom:NextUnitVector() )
 	end,
+	
+	None = function(self, Data, Value, Time)
+		return self.Orientation
+	end,
 }
 
 local PropertiesPreHandler = {
@@ -198,14 +202,17 @@ local PropertiesPreHandler = {
 
 		local FunctionName = EnumToName[Value] or Value
 
-		if CFrameFunctions[FunctionName] then
+		if FunctionName ~= "None" and CFrameFunctions[FunctionName] then
 			return {
 				Rotation = CommonMethods.RandomizeAnglesFromRange(Data, Property, Data.Emitter.Rotation),
 				RotSpeed = CommonMethods.RandomizeAnglesFromRange(Data, Property, Data.Emitter.RotSpeed),
 				Get = CFrameFunctions[FunctionName],
 			}
 		elseif FunctionName == "None" then
-			return nil
+			return {
+				Orientation = Data.EmitAt - Data.EmitAt.Position,
+				Get = CFrameFunctions.None,
+			}
 		else
 			error("[PARTEMITTER]: There is no orientation mode dubbed " .. FunctionName .. ".")
 		end
@@ -746,7 +753,7 @@ RunService.PostSimulation:Connect(function()
 				table.insert(PartsToMove, Part)
 				table.insert(CFrames, FarAway)
 
-				if Data then
+				if Data and InstancePools[Data.Emitter.Part] then
 					InstancePools[Data.Emitter.Part]:ReturnPart(Part, true)
 				end
 			end
@@ -796,7 +803,7 @@ RunService.PostSimulation:Connect(function()
 			end
 			
 			table.insert(PartsToMove, Part)
-			table.insert(CFrames, Relative * CFrame.new(Data.Position) * ( Changes.Orientation[Part] or Data.Orientation:Get(Data, Value, time() - Data.BeganAt) ))
+			table.insert(CFrames, Relative * CFrame.new(Data.Position) * Changes.Orientation[Part])
 		end
 
 		workspace:BulkMoveTo(PartsToMove, CFrames, Enum.BulkMoveMode.FireCFrameChanged )
@@ -893,7 +900,7 @@ Events.Changed:Connect(function(GUID, Properties, IsReplicated)
 
 			Emitter = PartEmitterModule.new( Properties.Part, Properties, GUID )
 
-			--PartEmitters[GUID] = Emitter
+		--	PartEmitters[GUID] = Emitter
 		elseif Emitter and IsReplicated then
 			for Name, Value in Properties do
 				Emitter[Name] = Value
