@@ -482,6 +482,14 @@ function PartEmitterClass:SetProperty(Name, Value)
 	
 	if type(Value) == "table" and Value.None then
 		Value = nil
+	elseif type(Value) == "number" 
+		and ( typeof(ClassData[Name]) == "NumberSequence" or typeof(ClassData[Name]) == "NumberRange" ) then
+		
+		if typeof(ClassData[Name]) == "NumberSequence" then
+			Value = NumberSequence.new(Value)
+		else
+			Value = NumberRange.new(Value)
+		end
 	end
 
 	self.Properties[Name] = Value
