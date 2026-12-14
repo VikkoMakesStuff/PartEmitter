@@ -78,7 +78,7 @@ local MaxRanges = {
 	100000,
 }
 
-local PartEmitters = {}
+local PartEmitters = PartEmitterModule.PartEmitters
 local Emitting = {}
 
 local AmountOfEffects = 0
@@ -796,7 +796,7 @@ RunService.PostSimulation:Connect(function()
 			end
 			
 			table.insert(PartsToMove, Part)
-			table.insert(CFrames, Relative * CFrame.new(Data.Position) * Changes.Orientation[Part])
+			table.insert(CFrames, Relative * CFrame.new(Data.Position) * ( Changes.Orientation[Part] or Data.Orientation:Get(Data, Value, time() - Data.BeganAt) ))
 		end
 
 		workspace:BulkMoveTo(PartsToMove, CFrames, Enum.BulkMoveMode.FireCFrameChanged )
@@ -838,6 +838,10 @@ end)
 local CustomPropertiesBehaviours = {
 	Enabled = function(GUID, Emitter, Value)
 		local Parent = Emitter.Parent
+		
+		if type(Parent) == "table" then
+			Parent = nil
+		end
 
 		if Value and not Emitting[GUID] and Parent then
 			Emitting[GUID] = {
@@ -889,7 +893,7 @@ Events.Changed:Connect(function(GUID, Properties, IsReplicated)
 
 			Emitter = PartEmitterModule.new( Properties.Part, Properties, GUID )
 
-			PartEmitters[GUID] = Emitter
+			--PartEmitters[GUID] = Emitter
 		elseif Emitter and IsReplicated then
 			for Name, Value in Properties do
 				Emitter[Name] = Value

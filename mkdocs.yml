@@ -1,0 +1,25 @@
+site_name: Roact Documentation
+site_url: https://vikko.github.io/PartEmitter/
+repo_name: VikkoMakesStuff/PartEmitter
+repo_url: https://github.com/VikkoMakesStuff/PartEmitter
+
+theme:
+  name: vikkotheme
+  palette:
+    primary: 'Lavender'
+    accent: 'Lavender'
+    scheme: preference
+
+nav:
+  - Home: index.md
+  - Main module:
+    - Methods: main/methods.md
+  - PartEmitter:
+    - Properties: PartEmitter/properties.md
+    - Methods: PartEmitter/methods.md
+  - Content:
+    - Installation: content/installation.md
+    - Let there be particles!: content/howto.md
+
+extra_css:
+  - extra.css

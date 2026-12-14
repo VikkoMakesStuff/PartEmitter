@@ -42,16 +42,16 @@ local ReplicationHandleEmitterEvent = Events:WaitForChild("HandleEmitter")
 local ReplicationClearEvent = Events:WaitForChild("Clear")
 
 local PreviousPartEmitters = {}
-local PartEmitters = setmetatable( {}, {__mode = "v"} )
+PartEmitter.PartEmitters = setmetatable( {}, {__mode = "v"} )
 
 RunService:BindToSimulation(function()
 	for GUID, Data in PreviousPartEmitters do
-		if PartEmitters[GUID] == nil then
+		if PartEmitter.PartEmitters[GUID] == nil then
 			Data:Destroy()
 		end
 	end
 
-	PreviousPartEmitters = table.clone(PartEmitters)
+	PreviousPartEmitters = table.clone(PartEmitter.PartEmitters)
 end, Enum.StepFrequency.Hz1)
 
 if RunService:IsClient() then
@@ -115,7 +115,7 @@ else
 	end)
 	
 	Players.PlayerAdded:Connect(function(Player)
-		for GUID, EmitterData in PartEmitters do
+		for GUID, EmitterData in PartEmitter.PartEmitters do
 			ReplicationHandleEmitterEvent:FireClient( Player, GUID, EmitterData:GetCustomProperties() )
 		end
 	end)
@@ -163,7 +163,7 @@ function PartEmitter.new(Instance, Properties, GUID)
 	
 	PartEmitterObject:SetProperty("Part", Instance)
 	
-	PartEmitters[GUID] = PartEmitterObject
+	PartEmitter.PartEmitters[GUID] = PartEmitterObject
 	
 	return PartEmitterObject
 end
@@ -453,7 +453,6 @@ function PartEmitterClass:SetProperty(Name, Value)
 	if not self.Replicate then
 		
 		self.Replicate = task.defer(function()
-			
 			PartEmitter.HandleEmitterEvent:Fire(self.Identifier, self.ScheduledForReplication)
 			
 			self.ScheduledForReplication = {}
@@ -464,7 +463,7 @@ function PartEmitterClass:SetProperty(Name, Value)
 end
 
 function PartEmitterClass:Destroy()
-	PartEmitters[self.Identifier] = nil
+	PartEmitter.PartEmitters[self.Identifier] = nil
 	
 	PartEmitter.DestroyEvent:Fire(self.Identifier)
 end
