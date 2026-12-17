@@ -180,7 +180,7 @@ local Effect = PartEmitter.new(Path.To.Part, {
 </code></pre>
 <hr />
 <p>If everything worked correctly, you should see this:</p>
-<p><img src="../images/partemitter.webp" width=400></p>
+<p><img src="../../images/partemitter.webp" width=400></p>
 <h2 id="customising-a-partemitter">Customising a PartEmitter</h2>
 <p>Now, for the cooler part! Let's make our PartEmitters look better!</p>
 <p>This next part of the tutorial will focus on introducing some essential properties and real-time editing.</p>
@@ -188,7 +188,7 @@ local Effect = PartEmitter.new(Path.To.Part, {
 <pre><code class="language-lua">Effect.Color = ColorSequence.new( Color3.new(1, 0, 0) )
 </code></pre>
 <p>And you'll notice the parts will have turned red!</p>
-<p><img src="../images/newpe.webp" width=400></p>
+<p><img src="../../images/newpe.webp" width=400></p>
 <p>Another option is to directly add the color property upon creation, which should give this:</p>
 <pre><code class="language-lua">-- Require the PartEmitter module
 -- Make sure to replicate Path.To.Module with the module's location
@@ -469,7 +469,7 @@ By submitting such an instance, the particles will follow it. This can be useful
 MuzzleEffect:Emit(1, Muzzle)
 </code></pre>
 <p>Now, playtest and see how it looks like! Here is mine:
-<img src="../images/pewww.webp"></p>
+<img src="../../images/pewww.webp"></p>
 <p>For the bullet, we can do the same, and use Emit for...</p>
 <p>Wait a second... how are we going for the bullet's size? Like, yeah, we can change the size property, but can't we just change this when emitting?</p>
 <h3 id="emitting-particles-with-unique-properties">Emitting particles with unique properties</h3>
@@ -508,8 +508,8 @@ PartEmitter.once(
     }
 )
 </code></pre>
-<p>Start a playtest, and... look at that:
-<img src="../images/maninventedgun.webp" width = 400></p>
+<p>Start a playtest, and... look at that:<br />
+<img src="../../images/maninventedgun.webp" width = 400></p>
 <p>An actual gun! Oh my god!!! 🥹</p>
 <p>Through all these efforts to make a firearm, you actually had to use most things you need to know about PartEmitter for your own projects. You should now have enough skills to go ahead and make your own stuff.</p>
 <h2 id="some-tips-to-work-well-on-your-projects">Some tips to work well on your projects</h2>
