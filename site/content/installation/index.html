@@ -162,23 +162,25 @@
 <details><summary>What's requiring? What kind of sorcery is this?</summary>
 <br />
 
-> <br />
-> See your module script like a toolbox. It has a lot of tools inside that will come handy for our effects.
->
-> In layman's terms, requiring a module script is opening that toolbox. Once you opened it, you can now access the tools inside, and so be able to make effects!
->
-> Now, to do so, Roblox has a built-in require method that's explained [here](https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#require).
->
-> If you inserted PartEmitter into ReplicatedStorage, you can simply use this code sheet to require the module:
->```lua
->local PartEmitter = require( game:GetService("ReplicatedStorage").PartEmitter )
->```
-> However, if you simply put the module into your script, this code sheet should do it:
->```lua
->local PartEmitter = require( script.PartEmitter )
->```
-> Now, you can use functions from PartEmitter by doing `PartEmitter.NameOfTheFunction(...)`!
-> <br />
+<br />
+See your module script like a toolbox. It has a lot of tools inside that will come handy for our effects.
+
+In layman's terms, requiring a module script is opening that toolbox. Once you opened it, you can now access the tools inside, and so be able to make effects!
+
+Now, to do so, Roblox has a built-in require method that's explained [here](https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#require).
+
+If you inserted PartEmitter into ReplicatedStorage, you can simply use this code sheet to require the module:
+
+<pre><code class="language-lua">local PartEmitter = require( game:GetService(&quot;ReplicatedStorage&quot;).PartEmitter )
+</code></pre>
+
+However, if you simply put the module into your script, this code sheet should do it:
+
+<pre><code class="language-lua">local PartEmitter = require( script.PartEmitter )
+</code></pre>
+
+Now, you can use functions from PartEmitter by doing `PartEmitterNameOfTheFunction(...)`!
+<br />
 
 </details>
 
