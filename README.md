@@ -4,6 +4,8 @@
 
 ### A simple 3D alternative to particle emitters, centered on performance. ✨
 
+**[Click me to go to the documentation (still WIP)](https://vikkomakesstuff.github.io/PartEmitter/)**
+
 </div>
 
 ## Introduction
