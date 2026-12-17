@@ -10,7 +10,7 @@ Due to Roblox enforcing age checks to publish free models, PartEmitter isn't and
 
 The best release is always the first one you see when you open [the main page](https://github.com/VikkoMakesStuff/PartEmitter):
 
-<img src="../images/releases.png" width=600><font size="0"><br /></font><sup>You can find the latest release in the panel on the right: it should have a "Latest" label!</sup>
+<img src="../../images/releases.png" width=600><font size="0"><br /></font><sup>You can find the latest release in the panel on the right: it should have a "Latest" label!</sup>
 
 Click on it, and you'll be greeted with the latest version!
 
@@ -20,7 +20,7 @@ If you just started using GitHub, the release may indeed look weird. Like, what'
 
 So many questions left unanswered... But that's okay, because all you have to do is click the blue <i>PartEmitter.rbxm</i> text at the bottom. :<b></b>>
 
-<img src="../images/download.png" width=800><font size="0"><br /></font><sup>Don't bother with the other files. Just click this one and you should be all good!</sup>
+<img src="../../images/download.png" width=800><font size="0"><br /></font><sup>Don't bother with the other files. Just click this one and you should be all good!</sup>
 
 ### 3. Opening the file you downloaded
 
@@ -30,11 +30,11 @@ First, open Roblox Studio, and open the place in which you'll use PartEmitter.
 
 At the top of the window, there is a "File" button. Click it, and then press "Import Roblox Model":
 
-<img src="../images/dropdown.png" width=250><font size="0"><br /></font><sup>And let's make no mistake. [Fork3X](https://github.com/VikkoMakesStuff/Fork3X) should've been featured instead of F3X.</sup>
+<img src="../../images/dropdown.png" width=250><font size="0"><br /></font><sup>And let's make no mistake. [Fork3X](https://github.com/VikkoMakesStuff/Fork3X) should've been featured instead of F3X.</sup>
 
 The file explorer should open, and you can find the file you just downloaded in the "Downloads" folder. Click Open, and then PartEmitter should be in your game!
 
-<img src="../images/file.png"><font size="0"><br /></font><sup>There it is!!!</sup>
+<img src="../../images/file.png"><font size="0"><br /></font><sup>There it is!!!</sup>
 
 ## Setting up PartEmitter
 

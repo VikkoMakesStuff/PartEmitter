@@ -41,7 +41,7 @@ local Effect = PartEmitter.new(Path.To.Part, {
 
 If everything worked correctly, you should see this:
 
-<img src="../images/partemitter.webp" width=400>
+<img src="../../images/partemitter.webp" width=400>
 
 ## Customising a PartEmitter
 
@@ -56,7 +56,7 @@ Effect.Color = ColorSequence.new( Color3.new(1, 0, 0) )
 
 And you'll notice the parts will have turned red!
 
-<img src="../images/newpe.webp" width=400>
+<img src="../../images/newpe.webp" width=400>
 
 Another option is to directly add the color property upon creation, which should give this:
 ```lua
@@ -177,7 +177,7 @@ Now, emitters are only a very small portion of 3D effects' use cases. Most of th
 
 The best example that will cover up everything you'll need to know is making a simple gun. We'll take it easy, and program it solely on the client side to prevent replication to be a problem.
 
-You can install the gun's .rbxm [here](../attachments/PistolExample.rbxm), so we don't need to bother with making the weapon and coding parts that aren't important today. Please make sure to read the comments I added, so you know what you're doing.
+You can install the gun's .rbxm [here](../../attachments/PistolExample.rbxm), so we don't need to bother with making the weapon and coding parts that aren't important today. Please make sure to read the comments I added, so you know what you're doing.
 
 ### Emitting the same particle once
 
@@ -355,7 +355,7 @@ MuzzleEffect:Emit(1, Muzzle)
 ```
 
 Now, playtest and see how it looks like! Here is mine:
-<img src="../images/pewww.webp">
+<img src="../../images/pewww.webp">
 
 For the bullet, we can do the same, and use Emit for...
 
@@ -411,8 +411,8 @@ PartEmitter.once(
 )
 ```
 
-Start a playtest, and... look at that:
-<img src="../images/maninventedgun.webp" width = 400>
+Start a playtest, and... look at that:<br />
+<img src="../../images/maninventedgun.webp" width = 400>
 
 An actual gun! Oh my god!!! 🥹
 
