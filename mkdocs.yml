@@ -4,7 +4,7 @@ repo_name: VikkoMakesStuff/PartEmitter
 repo_url: https://github.com/VikkoMakesStuff/PartEmitter
 
 theme:
-  name: vikkotheme
+  name: mkdocs
   palette:
     primary: 'Lavender'
     accent: 'Lavender'
