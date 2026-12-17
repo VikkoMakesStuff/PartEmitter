@@ -1,11 +1,11 @@
-<div align="center">
+<p align="center">
 
 # Welcome to PartEmitter's documentation!
 
 <img src="images/effectsdemo.webp" width=1000><br/>
 <sup>Some examples of what you can do with PartEmitter: this scene contains 645 effects and runs at 240 fps!</sup>
 
-</div>
+</p>
 
 > [!WARNING]
 > As GitHub doesn't let me set up my wiki on a private repository, I have to leave the wiki temporarily unfinished as I set up the wiki for full use. Most categories are incomplete, and I apologise for the inconvenience!
